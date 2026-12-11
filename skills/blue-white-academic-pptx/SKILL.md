@@ -1,81 +1,58 @@
 ---
 name: blue-white-academic-pptx
-description: Use when creating 100% natively editable Chinese academic, course defense, or technical R&D PowerPoint (.pptx) decks in blue-and-white or burgundy-and-white academic card styles with Microsoft YaHei (>=14pt) typography, unified vector chrome, cropped AI visual widgets, structured native tables, embedded 300-DPI charts, and speaker-perspective narrative logic.
+description: Use when creating 100% natively editable Chinese classroom, course defense, or project presentation PowerPoint (.pptx) decks in blue-and-white or red-and-white card styles with Microsoft YaHei (>=14pt) typography, unified vector chrome, cropped AI visual widgets, native tables, and embedded 300-DPI charts.
 ---
 
-# Academic Native Editable PPTX (Unified Component + Speaker Logic)
+# Academic Native Editable PPTX Skill
 
 ## Overview
-Build 100% natively editable Chinese academic defense and R&D PowerPoint (`.pptx`) decks in **Blue-and-White (`#16448A`)** or **Burgundy-and-White (`#7D1419`)** institutional styles using `python-pptx` + `ppt_kit.py` + `widget_kit.py`. Every single text box, header ribbon, navigation bar, table, and chart is natively editable in PowerPoint and WPS, with `微软雅黑` forced across all Latin (`a:latin`), East Asian (`a:ea`), and complex-script (`a:cs`) XML nodes.
+Build 100% natively editable Chinese PowerPoint (`.pptx`) presentations for classroom reports, course defenses, and project presentations in **Blue-and-White (`#16448A`)** or **Red-and-White (`#7D1419`)** styles using `python-pptx` + `ppt_kit.py` + `widget_kit.py`. Every text box, header ribbon, navigation bar, table, and chart is natively editable in PowerPoint and WPS, with `微软雅黑` forced across all Latin (`a:latin`), East Asian (`a:ea`), and complex-script (`a:cs`) XML nodes.
 
-## Core Golden Rules (Non-Negotiable)
+## Core Rules
 
-1. **Never Paste Per-Page AI Full Backgrounds onto Inner Slides (Zero Style Drift)**
-   - Generating 14 independent AI slide backgrounds inevitably produces inconsistent title ribbons, nav bar spacing, card header heights, and borders across pages.
-   - **Correct Flagship Workflow (Hybrid Component Replication)**:
-     1. Use AI image generation (e.g., `gpt-image-2.6-all`, `1536×1024`) to explore visual direction and harvest high-craft bespoke artwork (cover illustration, minimalist icons, vector mechanism diagrams).
-     2. Run Img2Img text erasure (`/v1/images/edits`) to obtain text-free artwork cleanly.
-     3. **Baseline Alignment Gate**: If AI-generated slides show multiple candidate title-ribbon or card styles (e.g., slanted `//` ribbon vs. plain text vs. chevron bar), **present the variants and ask the user to pick ONE canonical baseline style** (or lock to the user's reference template) before full assembly.
-     4. **Crop & Reuse AI Widgets (`widget_kit.py`)**: Crop individual icons to transparent RGBA and mechanism diagrams tightly, then rebuild ALL inner slides (`P02–PN`) on a **100% pixel-identical native vector master** (identical top progress nav bar, identical section title ribbon `y` & shape, identical card header height & border, identical bottom trim & page corner).
-     5. Keep the clean text-free AI hero artwork ONLY for the **Cover slide** (`P01`).
+1. **Unified Vector Master + Cropped AI Widgets (Zero Cross-Page Style Drift)**
+   - Never paste per-page AI full backgrounds onto inner slides, which causes inconsistent title ribbons, nav spacing, and card borders across pages.
+   - **Recommended Hybrid Workflow**:
+     1. Optionally use AI image generation (`1536×1024`) to harvest visual assets (cover artwork, minimalist icons, schematic diagrams), then run Img2Img text erasure (`/v1/images/edits`).
+     2. **Baseline Confirmation**: If candidate pages exhibit multiple title-ribbon or card styles, let the user pick **one canonical baseline** and apply it uniformly to every inner slide.
+     3. **Crop & Reuse (`widget_kit.py`)**: Crop clean RGBA icons and tight diagram panels, then build ALL inner slides (`P02–PN`) on a **100% pixel-identical native vector master** (consistent top nav bar, title ribbon, card header height, borders, and page corner).
+     4. Keep clean text-free AI artwork for the **Cover slide** (`P01`) when desired.
 
-2. **Hard Minimum Font Size `≥ 14 pt` (Classroom Projection Standard)**
-   - **HARD ASSERT**: Every single text run on every slide — body copy, table cells, footers, nav tabs, and diagram box labels — MUST be **`≥ 14.0 pt` `微软雅黑`**. Never use `9–12 pt` micro-text that leaves cards half-empty.
-   - Text should comfortably fill **~80–90%** of its containing card/cell with balanced line spacing (`1.20–1.30`) and **zero single-character orphan wraps**.
-   - Recommended scale on `13.5 × 9.0 in` (`3:2`) or `13.333 × 7.5 in` (`16:9`) canvas:
-     - Cover main title: `38–42 pt` bold; Cover presenter/meta: `18–19 pt`;
-     - Inner slide title ribbon: `20–22 pt` bold;
-     - Card headers: `16–18 pt` bold; Top nav & page counter: `14.5 pt` bold;
-     - Card body prose & native table cells: `14.0–15.5 pt`.
+2. **Hard Minimum Font Size `≥ 14 pt` (Projection Readability)**
+   - Every text run across all slides — body text, table cells, footers, nav tabs, and diagram labels — MUST be **`≥ 14.0 pt` `微软雅黑`** (enforced via `widget_kit.set_yahei`).
+   - Size text so it comfortably fills **~80–90%** of its containing card or cell with balanced line spacing (`1.20–1.30`) and zero single-character orphan wraps.
+   - Typical scale (`13.5 × 9.0 in` or `13.333 × 7.5 in`): Cover title `38–42 pt`, Cover meta `18–19 pt`, Slide title ribbon `20–22 pt`, Card headers `16–18 pt`, Top nav & page number `14.5 pt`, Card body & table cells `14.0–15.5 pt`.
 
-3. **Clean, Dignified Cover Slide (No Cluttered KPI Boxes)**
-   - Unless the user explicitly requests cover KPIs, keep Slide 01 strictly clean and authoritative: **Course/Event Pill + Main Title + Subtitle + Editable Presenter / Course / Date block + Bottom Context Bar**.
-   - **Never copy any university name or crest** from reference templates — always replace with the user's project badge/name.
+3. **Clean Cover Slide**
+   - Keep Slide 01 clean and restrained unless the user requests extra widgets: **Course/Event Pill + Main Title + Subtitle + Editable Presenter / Course / Date block + Bottom Bar**.
+   - Never copy university names or crests from reference templates — replace with the project name.
 
-4. **Speaker-Perspective Narrative Logic (讲解人视角 起—承—转—合)**
-   - Design every slide from the **presenter standing on stage**, NOT as a database dump:
-     - **Slide 02 (`研究背景`)**: NEVER open with dry dataset statistics or raw metrics! Open with **real-world pain points** anyone in the room immediately understands (why it hurts, why existing approaches fail), then introduce the dataset and progressive goals.
-     - **Slide 03 (`核心挑战`)**: Bridge business pain points into **why a naive model fails** (3–4 concrete technical/modeling bottlenecks).
-     - **Data & Feature Slides (`P04–P05`)**: Explain **what physical reality each feature group captures** in plain Chinese (never dump raw column names like `cur / lag1-2` or `model_mean_exec_te`), and include a roadmap preview of the modeling stages ahead.
-     - **Method Slides (`P06–P09`)**: Each slide answers ONE clear speaker question (*"What did baseline models reveal?"*, *"Why did ensembles beat single trees and what drove the predictions?"*, *"What did unsupervised learning uncover without labels?"*).
-     - **Result & Reflection Slides (`P10–P13`)**: Present side-by-side test tables + curves, include an **honest error/failure-mode reflection** (professors love critical analysis!), and give a **dialectical conclusion** on ensembling/fusion rather than claiming blind stacking always wins.
-     - **Closing Slide (`P14`)**: Loop directly back to Slide 02's opening pain points with an actionable deployment/engineering loop + outlook.
-   - Attach **timed Simplified Chinese speaker notes** (`【0:35-1:15 ...】`) to every single slide matching the exact narrative flow.
+4. **Balanced Presentation Narrative (清晰专业、适度精炼)**
+   - Organize the deck logically from the presenter's perspective (**背景目标 → 问题挑战 → 数据与方法 → 实验结果 → 总结展望**):
+     - **Background (`P02`)**: Open with clear domain motivation and concrete project objectives before diving into technical metrics.
+     - **Expression Tone**: Keep prose **clear, fluent, and academically grounded** — avoid raw code-field concatenation or overly dense jargon dumps, while also avoiding overly colloquial phrasing; polish key sentences so they read smoothly and professionally during delivery.
+     - **Results & Reflection**: Combine native tables with real 300-DPI charts, include concise error/limitation analysis, and give objective conclusions on model/fusion trade-offs.
+     - **Speaker Notes**: Attach timed Chinese speaker notes on every slide aligned with the slide flow.
 
-## Two Institutional Color Palettes
+## Two Built-in Color Themes
 
-| Role | Blue-White R&D (`#16448A`) | Burgundy-White Defense (`#7D1419`) |
+| Role | 蓝色风 (`#16448A`) | 红色风 (`#7D1419`) |
 |---|---|---|
-| Primary Header / Ribbon / Active Tab | `#16448A` (`NAVY`) | `#7D1419` (`BURG`) |
-| Deep Emphasis / Dark Title | `#0D2F66` (`NAVY_DARK`) | `#630E12` (`BURG_DARK`) |
-| Secondary Accent (`//` Stripe) | `#2B6CB0` (`STEEL`) | `#B35459` (`BURG_LIGHT`) |
-| Insight Card Body Tint | `#F5F9FE` (`ICE_LIGHT`) | `#FBF5F5` (`BLUSH`) |
-| Table Highlight Row | `#EDF4FC` (`ICE_BG`) | `#F9E4E6` (`BLUSH_HI`) |
+| Primary Header / Ribbon / Active Tab | `#16448A` | `#7D1419` |
+| Deep Emphasis / Dark Title | `#0D2F66` | `#630E12` |
+| Secondary Accent Stripe | `#2B6CB0` | `#B35459` |
+| Insight Card Body Tint | `#F5F9FE` | `#FBF5F5` |
+| Table Highlight Row | `#EDF4FC` | `#F9E4E6` |
 | Hairline Card/Table Border | `#BFD4F2` | `#D8C4C4` |
 | Body Text / Muted Text | `#1E293B` / `#475569` | `#222226` / `#4E4E56` |
 
-## Real-Data Figure & Chart Integration Rules
-- **Auto-trim excess outer white margins** (`10 px` clean padding) before embedding so every 300-DPI figure fills its card container maximally while keeping 100% exact aspect ratio (never stretch).
-- **Smart Aspect-Ratio Restacking (`widget_kit.trim_and_fit_figure`)**: When a wide `1×2` subplot figure (e.g., side-by-side ROC & PR curves) is placed inside a tall right-side card slot, split it cleanly along the **widest contiguous pure-white vertical gap near `0.44W–0.56W`** (avoiding clipping the right subplot's y-axis label!) and stack it vertically (`2×1`) for ~1.8× larger readability.
-- Keep all real charts as independent, selectable PPTX picture shapes inside clean white native card frames.
+## Chart Integration & Visual QA Gate
+- Auto-trim outer white margins of 300-DPI figures while preserving exact aspect ratio (never stretch). When placing wide `1×2` dual-panel plots into tall right-side slots, use `widget_kit.prepare_figure_bytes(..., vertical_restack=True)` to split along the widest pure-white center gap and stack cleanly `2×1`.
+- Before delivery, export all slides to PNG via PowerPoint COM (`$pres.SaveAs($outDir, 18)`), inspect contact sheets of every slide via `read_file`, and confirm:
+  - [ ] Pixel-identical top nav, title ribbon, card chrome, and footer across all inner slides;
+  - [ ] All text `≥ 14 pt`, zero overflow, zero single-character orphan wraps;
+  - [ ] Clean widget edges, unclipped chart axes, and zero leaked template school names.
 
-## Bundled Helpers
-Located in `skills/blue-white-academic-pptx/`:
-- `ppt_kit.py`: Blue-White 16:9 native card/table/header/footer builder (`13.333 × 7.5 in`).
-- `widget_kit.py`: Universal helpers for **both** Blue-White and Burgundy-White unified decks:
-  - `set_yahei(run, size_pt, ...)` with hard `MIN_FONT_PT = 14.0` guard;
-  - `crop_icon_to_rgba(img, box)` and `crop_white_icon_on_dark(img, box)` for lossless transparent AI widget extraction;
-  - `crop_tight_panel(img, box)` for AI mechanism diagrams;
-  - `prepare_figure_bytes(fig_path, vertical_restack=False)` with widest-gap clean `1×2 → 2×1` vertical restacking.
-
-## Mandatory Visual QA Gate (PowerPoint COM Render)
-Before delivering ANY `.pptx`:
-1. Export all slides to PNG using real Microsoft PowerPoint COM (`$pres.SaveAs($outDir, 18)` — never rely on guesswork).
-2. Stitch 2-column contact sheets (`qa_part1.png`, `qa_part2.png`) and inspect **EVERY SINGLE SLIDE** via `read_file`.
-3. Verify ALL 6 checklist items:
-   - [ ] 100% identical top nav, title ribbon position/style, card header height, and footer across all inner slides;
-   - [ ] Zero text `< 14 pt`, comfortable 80–90% box fill, zero text overflow or clipping;
-   - [ ] Zero single-character orphan wraps (`）`, `。`, `归`, `池`, etc. dangling on a new line);
-   - [ ] Zero leftover AI text ghosts or mismatched background seams around cropped widgets;
-   - [ ] Zero clipped chart axis labels and zero aspect-ratio distortion;
-   - [ ] Zero university names/crests leaked from reference templates.
+## Bundled Helpers (`skills/blue-white-academic-pptx/`)
+- `ppt_kit.py`: Blue-and-white 16:9 native card/table/header/footer toolkit.
+- `widget_kit.py`: Universal `≥ 14 pt` `微软雅黑` helper, transparent RGBA icon cropping, tight diagram cropping, and smart `1×2 → 2×1` figure restacking.

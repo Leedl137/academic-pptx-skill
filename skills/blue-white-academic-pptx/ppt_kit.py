@@ -1,5 +1,5 @@
 """Reusable Blue-White Academic Native Editable PPTX Component Kit.
-Provides 16:9 China National Key R&D Program blue-and-white card layouts with forced 微软雅黑 typography.
+Provides 16:9 blue-and-white card layouts with forced 微软雅黑 typography.
 """
 from __future__ import annotations
 
