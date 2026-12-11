@@ -4,16 +4,20 @@
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-16448A.svg)](https://www.python.org/)
 [![Agent Skill](https://img.shields.io/badge/Agent%20Skill-SKILL.md-2B6CB0.svg)](skills/blue-white-academic-pptx/SKILL.md)
 
-一套面向 AI Coding Agent（Antigravity / Claude Code / Cursor / Codex）的可编辑中文 PPTX 生成 Skill，**能够应对绝大多数课堂汇报、课程答辩与项目展示场景**。
+一套面向 AI Coding Agent（Antigravity / Claude Code / Cursor / Codex）的可编辑中文 PPTX 生成 Skill，内置**蓝色风**与**红色风**两套常用样式，**能够应对绝大多数课堂汇报、课程答辩与项目展示场景**。
 
 ---
 
-## 核心能力
+## 绘制流程
 
-- **两套常用风格**：内置 **蓝白风格（`#16448A`）** 与 **红白风格（`#7D1419`）**，全套页面保持统一的顶部导航、标题条、卡片与页码样式。
-- **全原生可编辑**：基于 `python-pptx` 构建，所有文字、表格与嵌入图表均可直接在 PowerPoint / WPS 中自由修改，默认统一使用 `微软雅黑` 且字号 `≥ 14 pt`，保证教室投影清晰易读。
-- **兼容 AI 配图素材**：支持从 AI 生成的无字底图中裁剪透明图标与示意图，再嵌入统一矢量母版，避免逐页风格不一致。
-- **贴合汇报逻辑**：按「背景目标 → 问题挑战 → 数据方法 → 实验结果 → 总结展望」组织页面，文字表述兼顾专业准确与通顺易懂，并附带逐页演讲备注。
+1. **页面结构与汇报逻辑规划**  
+   根据汇报主题梳理「背景目标 → 问题挑战 → 数据方法 → 实验结果 → 总结展望」的递进结构，使每页重点明确、衔接自然，并同步生成逐页演讲备注。
+2. **AI 视觉出稿与素材裁剪**  
+   按所选风格生成视觉参考稿，经图生图去除文字后，提取并透明裁剪封面主视觉、矢量图标与机制示意图等可复用小组件。
+3. **统一母版复刻与原生组装**  
+   选定唯一视觉基准，基于 `python-pptx` 构建全套统一的顶部导航、标题条、卡片与页码框架，将裁剪素材、原生可编辑文字、原生表格及实验图表精准组装为 `.pptx`，避免逐页样式不一致。
+4. **实机渲染与逐页目检**  
+   通过 PowerPoint / WPS 导出全页预览图并逐页核验排版与图文对齐，修整细节后输出最终可自由编辑的演示文稿。
 
 ---
 
@@ -27,10 +31,10 @@ academic-pptx-skill/
 ├── skills/
 │   └── blue-white-academic-pptx/
 │       ├── SKILL.md                         # Agent Skill 指令与规范
-│       ├── ppt_kit.py                       # 蓝白风格原生组件库
-│       └── widget_kit.py                    # 通用字体、图标裁剪与图表适配工具库
+│       ├── ppt_kit.py                       # 蓝色风原生组件库
+│       └── widget_kit.py                    # 素材裁剪与图表适配工具库
 └── examples/
-    ├── quickstart_demo.py                   # 3 页红白风格示例生成脚本
+    ├── quickstart_demo.py                   # 3 页示例生成脚本
     └── crop_widgets_example.py              # 透明图标与图示裁剪示例
 ```
 
